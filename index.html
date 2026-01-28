@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <title>Válaszmutató</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: #000000;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wrapper {
+      text-align: center;
+    }
+
+    .logo {
+      width: 120px;
+      margin: 0 auto 16px auto;
+      display: block;
+    }
+
+    .main-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 14px;
+      padding: 28px 30px 32px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0 0 18px 0;
+      font-weight: 600;
+      color: #000000;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 2px solid #5309a6;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: #5309a6;
+      color: #ffffff;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+      box-shadow: 0 4px 0 #3d067c;
+    }
+
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #3d067c;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 20px 0;
+    }
+
+    li {
+      background: #f6f6f6;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+        align-items: flex-start;
+      }
+
+      .logo {
+        width: 90px;
+        margin-bottom: 12px;
+      }
+
+      .main-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      .card {
+        padding: 22px 20px 26px;
+        max-width: 100%;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      input {
+        font-size: 16px;
+        padding: 14px;
+      }
+
+      button {
+        font-size: 17px;
+        padding: 16px;
+      }
+
+      li {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <img src="logo.png" alt="Logó" class="logo" />
+    <div class="main-title">Az információ hatalom – Kiértékelő Modul</div>
+
+    <div class="card" id="home">
+      <h1>Kódszám megadása</h1>
+      <input type="number" id="questionInput" placeholder="Pl. 12" />
+      <button onclick="showAnswers()">Kérem a válaszokat</button>
+    </div>
+
+    <div class="card" id="answers" style="display:none">
+      <h1 id="answerTitle"></h1>
+      <div id="answerCount" style="margin-bottom:12px;font-weight:600"></div>
+      <ul id="answerList"></ul>
+      <button onclick="goHome()">Új kódot adnék meg</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = {
+      1:"Színváltoztatás állatvilágban",
+      2:"Emberi hang utánzására képes állatok",
+      3:"Mérgező dísznövények",
+      4:"Ferromágneses elemek",
+      5:"Két kontinensen fekvő országok",
+      6:"Bal oldali közlekedésű országok",
+      7:"Adómentes országok",
+      8:"Időutazós sorozatok",
+      9:"Eltűnt civilizációk",
+      10:"Lemondott uralkodók",
+      11:"Mesterségesen előállított elemek",
+      12:"Szűznemzéssel szaporodó állatok",
+      13:"Teljesen körbezárt országok",
+      14:"Tengerszint alatti városok",
+      15:"Osztrák szomszédok tengeri kijárat nélkül",
+      16:"Tom Cruise feleségei",
+      17:"Európa legmagasabb épületei",
+      18:"G7 országok",
+      19:"Fejlett ázsiai gazdaságok",
+      20:"Radioaktív elemek",
+      21:"Echolokációt használó állatok",
+      22:"Ókori világcsodák",
+      23:"Legtöbb Emmy-díjas sorozatok",
+      24:"Legnagyobb borfogyasztók",
+      25:"Hosszú élettartamú országok",
+      26:"Legnépesebb városok",
+      27:"Óriásbolygók",
+      28:"Görög főistenek",
+      29:"Legnagyobb bevételű filmek",
+      30:"Legnagyobb YouTube-csatornák",
+      31:"Zserbó alapanyagai",
+      32:"IMDB top filmek",
+      33:"Negroni összetevői",
+      34:"Magyar nemzeti parkok",
+      35:"Ehető diófélék",
+      36:"Amerikai alapító atyák"
+    };
+
+    const solutions = {
+      1: ["Kaméleonok","Polip","Tintahalfajok","Tintahal (cuttlefish)","Szeppiafélék","Tengeri lepényhal","Anolis gyíkok","Bíborkarikás polip","Egyes tengericsillagok","Egyes garnélák"],
+      2: ["Papagájok","Szteller-szajkó","Holló","Szajkó","Seregély","Macska","Delfin","Bálna","Elefánt","Myna-madár","Lyrebird"],
+      3: ["Tiszafa","Gyöngyvirág","Borostyán","Jácint","Nárcisz","Leander","Hortenzia","Ricinus","Bükkmakk","Gyermekláncfű tejnedve","Angyaltrombita","Sisakvirág"],
+      4: ["Vas","Kobalt","Nikkel"],
+      5: ["Oroszország","Törökország","Kazahsztán","Grúzia","Azerbajdzsán","Egyiptom","Indonézia"],
+      6: ["Egyesült Királyság","Írország","Ausztrália","Új-Zéland","India","Japán","Dél-Afrika","Kenya","Uganda","Tanzánia","Thaiföld","Malajzia","Szingapúr","Indonézia","Ciprus","Málta","Pakisztán","Banglades","Srí Lanka","Hongkong"],
+      7: ["Szaúd-Arábia","Katar","Bahrein","Kuvait","Egyesült Arab Emírségek","Jemen","Omán","Maldív-szigetek","Monaco","Vatikán","San Marino","Líbia","Mauritánia","Nauru","Tuvalu","Kiribati","Comore-szigetek"],
+      8: ["Dark","Doctor Who","12 Monkeys","Travelers","Outlander","The Umbrella Academy","Legends of Tomorrow","Continuum","Timeless","Lost","Loki","Russian Doll","The Flash","Steins;Gate","Quantum Leap","Fringe","Heroes","The Time Traveler’s Wife","Shining Girls","Future Man"],
+      9: ["Maja civilizáció","Anaszázi / Pueblo","Húsvét-szigeti civilizáció","Indus-völgyi civilizáció","Mükénéi civilizáció","Akszúmi Birodalom","Khmer Birodalom","Nabateusok","Minószi civilizáció","Songhai Birodalom","Viking grönlandi kolónia","Olmék civilizáció"],
+      10: ["XVI. Benedek pápa","II. János Károly","I. Albert","II. Beatrix","Akihito császár","I. Mihály","VIII. Eduárd","Ferdinánd bolgár cár"],
+      11: ["Einsteinium","Fermium","Mendelevium","Nobélium","Lawrencium","Rutherfordium","Seaborgium","Bohrium","Copernicium","Oganesson"],
+      12: ["Komodói sárkány","Tigriscápa","Boa constrictor","Pitonfajok","Szakállas agáma","Pulyka","Méhek","Hangyák","Darazsak","Egyes gyíkfajok"],
+      13: ["Lesotho","San Marino","Vatikán","Büsingen am Hochrhein","Llivia"],
+      14: ["Jerikó","Holon","Tel-Aviv egy része","Baku","Rotterdam egy része","New Orleans egy része","Death Valley települései","Atyrau"],
+      15: ["Ausztria","Szlovénia","Szlovákia","Horvátország"],
+      16: ["Mimi Rogers","Nicole Kidman","Penélope Cruz","Katie Holmes","Cher","Heather Locklear","Melissa Gilbert","Nazanin Boniadi"],
+      17: ["Lakhta Center","Federation Tower","OKO Tower","Neva Towers","Eurasia Tower"],
+      18: ["Egyesült Államok","Egyesült Királyság","Franciaország","Németország","Olaszország","Kanada","Japán"],
+      19: ["Dél-Korea","Szingapúr","Hongkong","Tajvan"],
+      20: ["Uránium","Neptúnium","Plutónium","Cérium","Palládium","Hélium","Tellúr"],
+      21: ["Denevérek","Delfinek","Bálnák","Olajmadár"],
+      22: ["Kheopsz piramis","Babiloni függőkertek","Alexandriai világítótorony","Olümpiai Zeusz-szobor","Halikarnasszoszi mauzóleum","Rodoszi kolosszus","Artemisz temploma"],
+      23: ["Saturday Night Live","Game of Thrones","Frasier","The Simpsons","The West Wing"],
+      24: ["Olaszország","Franciaország","Németország","Brazília","Mexikó"],
+      25: ["Hongkong","Japán","Svájc","Szingapúr","Spanyolország"],
+      26: ["Tokió","Delhi","Sanghaj","Dháka","São Paulo","Mexikóváros","Kairó","Peking","Mumbai","Oszaka"],
+      27: ["Jupiter","Szaturnusz","Uránusz","Neptunusz"],
+      28: ["Zeusz","Héra","Poszeidón","Hadész"],
+      29: ["Avatar","Avengers: Endgame","Avatar: The Way of Water","Titanic","Star Wars: The Force Awakens"],
+      30: ["T-Series","MrBeast","Cocomelon","SET India","Kids Diana Show","WWE","Vlad and Niki","Like Nastya","Zee Music Company","5-Minute Crafts"],
+      31: ["Dió","Sárgabaracklekvár","Csokoládémáz","Cukor","Liszt","Vaj"],
+      32: ["A remény rabjai","A keresztapa","A sötét lovag","A keresztapa 2.","12 dühös ember","Schindler listája","A király visszatér","Ponyvaregény","Holt költők társasága","Harcosok klubja"],
+      33: ["Gin","Édes vermut","Campari"],
+      34: ["Hortobágyi","Kiskunsági","Bükki","Aggteleki","Duna–Dráva","Duna–Ipoly","Fertő–Hanság","Körös–Maros","Őrségi","Balaton-felvidéki"],
+      35: ["Dió","Mogyoró","Mandula","Pisztácia","Kesudió","Makadámdió","Brazildió","Pekándió","Fenyőmag","Gesztenye"],
+      36: ["George Washington","Thomas Jefferson","Abraham Lincoln","Alexander Hamilton","Andrew Jackson","Ulysses S. Grant","Benjamin Franklin"]
+    };
+
+    function showAnswers() {
+      const input = document.getElementById('questionInput');
+      const q = input.value;
+      const list = document.getElementById('answerList');
+      const title = document.getElementById('answerTitle');
+      const count = document.getElementById('answerCount');
+
+      list.innerHTML = '';
+      count.textContent = '';
+      input.style.borderColor = '#5309a6';
+
+      if (!q || !solutions[q]) {
+        input.style.borderColor = 'red';
+        title.textContent = 'Hibás vagy üres kódszám';
+        list.innerHTML = '<li>Kérlek, adj meg egy érvényes kódszámot.</li>';
+      } else {
+        title.textContent = questions[q];
+        solutions[q].forEach(ans => {
+          const li = document.createElement('li');
+          li.textContent = ans;
+          list.appendChild(li);
+        });
+        count.textContent = `Megoldások száma: ${solutions[q].length} db`;
+      }
+
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('answers').style.display = 'block';
+    }
+
+    function goHome() {
+      document.getElementById('questionInput').value = '';
+      document.getElementById('answers').style.display = 'none';
+      document.getElementById('home').style.display = 'block';
+    }
+
+    document.getElementById('questionInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        showAnswers();
+      }
+    });
+  </script>
+
+</body>
+</html>
